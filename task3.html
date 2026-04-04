@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adinath | Premium Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        body { 
+            margin: 0; padding: 0; 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
+            color: #333; 
+            transition: background 0.5s, color 0.5s; 
+        }
+
+        .navbar { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 10%; 
+            background: rgba(255, 255, 255, 0.4); 
+            backdrop-filter: blur(15px); 
+            position: fixed; top: 0; width: 100%; box-sizing: border-box;
+            z-index: 1000; transition: all 0.4s ease;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .navbar.scrolled { background: rgba(255, 255, 255, 0.85); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .logo { font-size: 28px; font-weight: 800; color: #2575fc; margin: 0; }
+        .logo span { color: #ff6b6b; }
+        .nav-links { list-style: none; display: flex; align-items: center; gap: 25px; margin: 0; padding: 0; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: #2575fc; }
+
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .hero h1 { font-size: 50px; margin-bottom: 10px; }
+        .highlight { 
+            background: linear-gradient(45deg, #ff6b6b, #2575fc); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            font-weight: 800; 
+        }
+        
+        .btn { 
+            background: linear-gradient(45deg, #6a11cb, #2575fc); 
+            color: white; padding: 12px 30px; 
+            border-radius: 30px; text-decoration: none; border: none;
+            font-weight: 600; cursor: pointer; font-size: 16px;
+            box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+            transition: all 0.3s ease; display: inline-block; margin-top: 15px;
+        }
+        .btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 25px rgba(37, 117, 252, 0.5); }
+
+        section { padding: 100px 10%; text-align: center; }
+        .project-grid { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+        .project-card { 
+            background: rgba(255, 255, 255, 0.9); 
+            padding: 30px; border-radius: 20px; width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .project-card:hover { 
+            transform: translateY(-15px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15); 
+        }
+
+        .contact-form { display: flex; flex-direction: column; max-width: 450px; margin: 30px auto; gap: 20px; }
+        .contact-form input, .contact-form textarea { 
+            padding: 15px; border: none; border-radius: 10px; 
+            font-family: 'Poppins', sans-serif; font-size: 15px;
+            background: rgba(255,255,255,0.8);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease; outline: none;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { 
+            transform: scale(1.02); box-shadow: 0 4px 20px rgba(37, 117, 252, 0.2); 
+            border-left: 4px solid #2575fc;
+        }
+        .error-msg { color: #ff4d4d; font-size: 14px; display: none; text-align: left; font-weight: 600; margin-top: -15px; }
+
+        #darkModeToggle { background: none; border: none; font-size: 24px; cursor: pointer; margin-left: 20px; transition: transform 0.3s; }
+        #darkModeToggle:hover { transform: scale(1.2) rotate(20deg); }
+        
+        body.dark-mode { background: #121212; color: #e0e0e0; }
+        body.dark-mode .navbar { background: rgba(18, 18, 18, 0.7); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        body.dark-mode .nav-links a { color: #e0e0e0; }
+        body.dark-mode .project-card, body.dark-mode .contact-form input, body.dark-mode .contact-form textarea { 
+            background: #1e1e1e; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.4); 
+        }
+.skills {
+    display: flex;
+    justify-content: center;
+
+    gap: 15px;
+}
+
+.skills span {
+    background:lightblue;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.skills span:hover {
+    transform: scale(1.1);
+    color: #007bff;
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">Adinath</h2>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button id="darkModeToggle" title="Toggle Dark Mode">🌙</button></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hello, I'm <span class="highlight">Adinath 👋</span></h1>
+            <p style="font-size: 18px; color: gray; margin-bottom: 30px;">Passionate Web Developer | BCA Student | Tech Enthusiast</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="highlight">About Me</h2>
+        <p style="max-width: 600px; margin: 0 auto; line-height: 1.8;"><b>I am a BCA student with a strong passion for web development and software engineering. I love building clean, responsive, and user-friendly websites. I am constantly learning new technologies</b>.</p>
+ <div class="skills">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>Oracle SQL</span>
+        </div>
+
+    </section>
+
+    <section id="projects" class="projects">
+        <h2 class="highlight">My Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Modern Landing Page</h3>
+                <p>A fully responsive landing page built with semantic HTML5 and CSS3 Flexbox. Includes smooth hover effects.</p>
+                <br>
+
+                <a href="#" class="btn" style="padding: 8px 20px; font-size: 14px;">View Project</a>
+            </div>
+            <div class="project-card">
+                <h3>Responsive Form</h3>
+                <p>A web project showcasing a clean navigation bar and a user-friendly login interface.</p>
+                <br>
+                <a href="#" class="btn" style="padding: 8px 20px; font-size: 14px;">View Project</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="highlight">Get In Touch</h2>
+        <p>Feel free to reach out to me by filling out the form below.</p>
+        
+        <form id="contactForm" class="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email (e.g. mail@domain.com)" required>
+            <p id="errorMsg" class="error-msg">Please enter a valid email address!</p>
+            <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message 🚀</button>
+        </form>
+    </section>
+
+    <footer style="text-align: center; padding: 20px; background: rgba(6, 44, 75, 0.05);">
+        <p style="margin: 0; font-weight: 600;">&copy; 2026 Designed & Built with ❤️ by Adinath.</p>
+    </footer>
+
+<script>
+    window.addEventListener("scroll", function() {
+        let navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        let emailField = document.getElementById("email");
+        let errorMsg = document.getElementById("errorMsg");
+        
+        if (!emailField.value.includes("@") || !emailField.value.includes(".")) {
+            errorMsg.style.display = "block";
+            emailField.style.borderLeft = "4px solid #ff4d4d";
+        } else {
+            errorMsg.style.display = "none";
+            alert("Awesome! 🚀 Your message has been sent successfully.");
+            this.reset();
+            emailField.style.borderLeft = "none";
+        }
+    });
+
+    const toggleBtn = document.getElementById("darkModeToggle");
+    
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        if (document.body.classList.contains("dark-mode")) {
+            toggleBtn.innerText = "☀️";
+        } else {
+            toggleBtn.innerText = "🌙";
+        }
+    });
+</script>
+
+</body>
+</html>
