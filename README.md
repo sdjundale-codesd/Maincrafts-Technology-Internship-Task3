@@ -1,24 +1,46 @@
-# 🚀 Adinath's Premium Portfolio
+# MainCrafts Technology Internship — Interactive Portfolio
 
-## 📌 About The Project
-Welcome to my personal portfolio website! This project is a fully responsive and interactive web page built to showcase my web development skills, projects, and contact information. It was developed as a part of my web development journey and internship tasks.
+![HTML5](https://img.shields.io/badge/HTML5-structure-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-styling-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-interactions-F7DF1E?logo=javascript&logoColor=black)
+![Internship](https://img.shields.io/badge/Experience-MainCrafts%20Technology-6C63FF)
 
-## ✨ Key Features
-- *🌙 Dark/Light Mode Toggle:* A fully functional theme switcher to enhance user experience.
-- *📜 Dynamic Navbar:* A transparent navigation bar that smoothly transitions to a solid background with a shadow effect upon scrolling.
-- *✅ Form Validation:* Client-side JavaScript validation for the contact form ensuring correct email formats.
-- *📱 Fully Responsive:* Clean and aesthetic UI that works perfectly on mobile, tablet, and desktop screens.
+A single-file portfolio website built as **Task 3** of my MainCrafts Technology frontend internship. This version develops the portfolio idea with a gradient visual theme, interactive navigation, a dark-mode switch and a client-side contact form check.
 
-## 🛠️ Technologies Used
-- *HTML5:* Semantic structure.
-- *CSS3:* Flexbox, styling, smooth transitions, and hover effects.
-- *Vanilla JavaScript:* DOM manipulation, Event Listeners, and custom logic for interactive features.
+## Features
 
-## 🚀 How to Run Locally
-1. Clone this repository or download the ZIP file.
-2. Extract the files and open the folder in VS Code.
-3. Open index.html in any modern web browser (or use the Live Server extension in VS Code).
+- Fixed navigation bar that changes appearance while scrolling
+- Hero, About, Skills, Projects and Contact sections
+- Light and dark themes toggled with a button
+- Project cards with hover effects
+- Contact form with a basic client-side email-format check
+- Responsive-friendly, single-page structure and smooth scrolling
 
-## 👨‍💻 Author
-*Adinath*
-Passionate Web Developer | BCA Student | Tech Enthusiast
+## Built With
+
+- **HTML5** for structure
+- **CSS3** for the visual design, transitions and dark-mode styles
+- **Vanilla JavaScript** for scroll behaviour, theme switching and form feedback
+- **Google Fonts (Poppins)** for typography
+
+## Run Locally
+
+1. Clone or download this repository.
+2. Open `task3.html` in a modern web browser.
+
+The project has no build step or package dependencies. Google Fonts requires an internet connection. The contact form currently validates and displays a browser alert; it does not send messages to a server.
+
+## Project File
+
+```text
+Maincrafts-Technology-Internship-Task3/
+└── task3.html
+```
+
+## Internship Learning Goals
+
+This task let me practise combining HTML, CSS and JavaScript in one page, handling browser events, toggling CSS classes, and adding basic feedback to a form.
+
+---
+
+Created by **Adinath Jundale** as part of my MainCrafts Technology internship.
